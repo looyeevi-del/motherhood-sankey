@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
   <meta charset="UTF-8" />
-  <title>全职妈妈劳动流向图｜Motherhood Labor Sankey</title>
+  <title>全职妈妈劳动宇宙图（超细颗粒度桑基图）</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <style>
@@ -13,362 +13,453 @@
       background: #fafafa;
       color: #333;
     }
-
     header {
       padding: 20px;
       text-align: center;
     }
-
     h1 {
       margin: 0;
-      font-size: 26px;
-      color: #2a2a2a;
+      font-size: 24px;
+      font-weight: 700;
+      color: #222;
     }
-
     p.subtitle {
       margin: 6px 0 0;
       color: #666;
-      font-size: 15px;
-    }
-
-    #legend {
-      width: 90%;
-      margin: 0 auto 10px auto;
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .legend-item {
-      display: flex;
-      align-items: center;
       font-size: 14px;
-      color: #444;
     }
-
-    .legend-color {
-      width: 14px;
-      height: 14px;
-      border-radius: 3px;
-      margin-right: 6px;
-    }
-
     #main {
       width: 100%;
-      height: calc(100vh - 180px);
+      height: calc(100vh - 140px);
     }
   </style>
 </head>
 
 <body>
   <header>
-    <h1>全职妈妈劳动流向图（中国家庭结构）</h1>
-    <p class="subtitle">Motherhood Labor Flow • Sankey Diagram • China Family Structure</p>
+    <h1>全职妈妈劳动宇宙图（超细颗粒度版桑基图）</h1>
+    <p class="subtitle">Motherhood Labor Universe · Detailed Sankey Diagram</p>
   </header>
-
-  <!-- Legend 图例 -->
-  <div id="legend">
-    <div class="legend-item"><div class="legend-color" style="background:#4CC9F0"></div>母亲输入（劳动）</div>
-    <div class="legend-item"><div class="legend-color" style="background:#7209B7"></div>儿童系统</div>
-    <div class="legend-item"><div class="legend-color" style="background:#F72585"></div>丈夫系统</div>
-    <div class="legend-item"><div class="legend-color" style="background:#B5179E"></div>公婆系统</div>
-    <div class="legend-item"><div class="legend-color" style="background:#4361EE"></div>最终输出（受益）</div>
-  </div>
 
   <div id="main"></div>
 
-  <!-- ECharts CDN -->
+  <!-- ECharts -->
   <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
 
   <script>
     var chart = echarts.init(document.getElementById('main'));
 
-var option = {
-  backgroundColor: '#fff',
-  title: {
-    text: '全职妈妈劳动宇宙图（细颗粒度桑基图）',
-    subtext: 'Motherhood Labor Flow · Detailed Sankey',
-    left: 'center'
-  },
-  tooltip: {
-    trigger: 'item'
-  },
-  series: [
-    {
-      type: 'sankey',
-      left: '4%',
-      right: '15%',
-      top: 60,
-      bottom: 20,
-      nodeGap: 12,
-      nodeWidth: 16,
-      emphasis: { focus: 'adjacency' },
+    var option = {
+      backgroundColor: '#ffffff',
+      tooltip: { trigger: 'item' },
+      series: [
+        {
+          type: 'sankey',
+          left: '4%',
+          right: '16%',
+          top: 20,
+          bottom: 20,
+          nodeGap: 10,
+          nodeWidth: 16,
+          emphasis: { focus: 'adjacency' },
 
-      // ======================
-      // 1. 所有节点（母亲输入 → 具体任务 → 系统节点 → 最终受益）
-      // ======================
-      data: [
-        // ---- 母亲四大输入（根节点） ----
-        { name: '你的时间（Time）', itemStyle: { color: '#4CC9F0' } },
-        { name: '你的情绪照料（Emotion）', itemStyle: { color: '#4CC9F0' } },
-        { name: '你的家庭管理（Management）', itemStyle: { color: '#4CC9F0' } },
-        { name: '你的长期牺牲（Sacrifice）', itemStyle: { color: '#4CC9F0' } },
+          // ======================
+          // 1. 所有节点
+          // ======================
+          data: [
+            // ---- 母亲四类输入 ----
+            { name: '你的时间', itemStyle: { color: '#4CC9F0' } },
+            { name: '你的情绪照料', itemStyle: { color: '#4CC9F0' } },
+            { name: '你的家庭管理', itemStyle: { color: '#4CC9F0' } },
+            { name: '你的长期牺牲', itemStyle: { color: '#4CC9F0' } },
 
-        // ---- 具体任务：婴儿期 / 幼儿期 ----
-        { name: '冲奶粉与调温', itemStyle: { color: '#A5E8FF' } },
-        { name: '喂奶与拍嗝', itemStyle: { color: '#A5E8FF' } },
-        { name: '夜醒抱起与安抚', itemStyle: { color: '#A5E8FF' } },
-        { name: '换尿布与擦洗臀部', itemStyle: { color: '#A5E8FF' } },
-        { name: '婴儿洗澡与护肤', itemStyle: { color: '#A5E8FF' } },
-        { name: '观察体温与排泄', itemStyle: { color: '#A5E8FF' } },
-        { name: '黑白卡与感官刺激', itemStyle: { color: '#A5E8FF' } },
-        { name: '抚触按摩与亲子互动', itemStyle: { color: '#A5E8FF' } },
+            // ---- 婴儿期：具体任务 ----
+            { name: '冲奶粉', itemStyle: { color: '#A5E8FF' } },
+            { name: '调奶温度', itemStyle: { color: '#A5E8FF' } },
+            { name: '喂奶', itemStyle: { color: '#A5E8FF' } },
+            { name: '拍嗝', itemStyle: { color: '#A5E8FF' } },
+            { name: '夜醒抱起', itemStyle: { color: '#A5E8FF' } },
+            { name: '夜醒安抚', itemStyle: { color: '#A5E8FF' } },
+            { name: '换尿布', itemStyle: { color: '#A5E8FF' } },
+            { name: '擦洗臀部', itemStyle: { color: '#A5E8FF' } },
+            { name: '婴儿洗澡', itemStyle: { color: '#A5E8FF' } },
+            { name: '婴儿护肤', itemStyle: { color: '#A5E8FF' } },
+            { name: '量体温', itemStyle: { color: '#A5E8FF' } },
+            { name: '观察大便小便', itemStyle: { color: '#A5E8FF' } },
+            { name: '黑白卡刺激', itemStyle: { color: '#A5E8FF' } },
+            { name: '抚触按摩', itemStyle: { color: '#A5E8FF' } },
+            { name: '跟宝宝说话', itemStyle: { color: '#A5E8FF' } },
 
-        { name: '辅食制作与喂食', itemStyle: { color: '#A5E8FF' } },
-        { name: '陪玩与地板游戏', itemStyle: { color: '#A5E8FF' } },
-        { name: '户外遛娃与安全看护', itemStyle: { color: '#A5E8FF' } },
-        { name: '洗澡刷牙和穿脱衣物', itemStyle: { color: '#A5E8FF' } },
-        { name: '处理孩子tantrum爆发', itemStyle: { color: '#A5E8FF' } },
-        { name: '语言发展与讲绘本', itemStyle: { color: '#A5E8FF' } },
+            // ---- 幼儿期：具体任务 ----
+            { name: '制作辅食', itemStyle: { color: '#A5E8FF' } },
+            { name: '喂饭', itemStyle: { color: '#A5E8FF' } },
+            { name: '督促喝水', itemStyle: { color: '#A5E8FF' } },
+            { name: '地板爬行游戏', itemStyle: { color: '#A5E8FF' } },
+            { name: '搭积木', itemStyle: { color: '#A5E8FF' } },
+            { name: '户外遛娃', itemStyle: { color: '#A5E8FF' } },
+            { name: '防摔防烫', itemStyle: { color: '#A5E8FF' } },
+            { name: '刷牙训练', itemStyle: { color: '#A5E8FF' } },
+            { name: '穿脱衣物训练', itemStyle: { color: '#A5E8FF' } },
+            { name: '处理情绪爆发', itemStyle: { color: '#FFE082' } },
+            { name: '安抚无理由哭闹', itemStyle: { color: '#FFE082' } },
+            { name: '分离焦虑安抚', itemStyle: { color: '#FFE082' } },
+            { name: '讲绘本故事', itemStyle: { color: '#FFE082' } },
+            { name: '教简单规则', itemStyle: { color: '#FFE082' } },
 
-        // ---- 具体任务：学龄前 / 学龄期 ----
-        { name: '准备书包与第二天用品', itemStyle: { color: '#A5E8FF' } },
-        { name: '接送幼儿园和学校', itemStyle: { color: '#A5E8FF' } },
-        { name: '家长群信息跟踪', itemStyle: { color: '#A5E8FF' } },
-        { name: '与老师沟通表现与需求', itemStyle: { color: '#A5E8FF' } },
-        { name: '作业监督与订正', itemStyle: { color: '#A5E8FF' } },
-        { name: '预习复习与额外练习', itemStyle: { color: '#A5E8FF' } },
-        { name: '报兴趣班与课表排布', itemStyle: { color: '#A5E8FF' } },
-        { name: '兴趣班接送与等待', itemStyle: { color: '#A5E8FF' } },
-        { name: '处理同学冲突与友谊问题', itemStyle: { color: '#A5E8FF' } },
-        { name: '支持孩子考试焦虑', itemStyle: { color: '#A5E8FF' } },
+            // ---- 学龄前 / 小学：任务 ----
+            { name: '准备书包', itemStyle: { color: '#A5E8FF' } },
+            { name: '准备第二天衣物', itemStyle: { color: '#A5E8FF' } },
+            { name: '接送幼儿园', itemStyle: { color: '#A5E8FF' } },
+            { name: '接送小学', itemStyle: { color: '#A5E8FF' } },
+            { name: '跟进家长群消息', itemStyle: { color: '#B9FBC0' } },
+            { name: '与老师沟通表现', itemStyle: { color: '#B9FBC0' } },
+            { name: '监督写作业', itemStyle: { color: '#B9FBC0' } },
+            { name: '检查改错', itemStyle: { color: '#B9FBC0' } },
+            { name: '安排预习复习', itemStyle: { color: '#B9FBC0' } },
+            { name: '报兴趣班', itemStyle: { color: '#B9FBC0' } },
+            { name: '接送兴趣班', itemStyle: { color: '#B9FBC0' } },
+            { name: '等待上课下课', itemStyle: { color: '#B9FBC0' } },
+            { name: '处理同学矛盾', itemStyle: { color: '#FFE082' } },
+            { name: '安抚考试焦虑', itemStyle: { color: '#FFE082' } },
+            { name: '亲子聊天', itemStyle: { color: '#FFE082' } },
 
-        // ---- 具体任务：情绪与关系劳动 ----
-        { name: '安抚孩子哭闹与情绪', itemStyle: { color: '#FFE082' } },
-        { name: '睡前聊天与情绪整理', itemStyle: { color: '#FFE082' } },
-        { name: '营造家庭仪式感与氛围', itemStyle: { color: '#FFE082' } },
-        { name: '倾听丈夫吐槽与抱怨', itemStyle: { color: '#FFE082' } },
-        { name: '安抚丈夫的工作压力', itemStyle: { color: '#FFE082' } },
-        { name: '调节婆媳矛盾情绪', itemStyle: { color: '#FFE082' } },
-        { name: '维护大家庭关系气氛', itemStyle: { color: '#FFE082' } },
+            // ---- 青春期：任务 ----
+            { name: '观察情绪变化', itemStyle: { color: '#FFE082' } },
+            { name: '亲子冲突降温', itemStyle: { color: '#FFE082' } },
+            { name: '设置边界与规则', itemStyle: { color: '#FFE082' } },
+            { name: '帮助规划升学', itemStyle: { color: '#B9FBC0' } },
+            { name: '了解同学关系', itemStyle: { color: '#FFE082' } },
+            { name: '处理早恋问题', itemStyle: { color: '#FFE082' } },
 
-        // ---- 具体任务：家务与家庭管理 ----
-        { name: '制定菜单与买菜计划', itemStyle: { color: '#B9FBC0' } },
-        { name: '准备三餐与辅食', itemStyle: { color: '#B9FBC0' } },
-        { name: '洗碗与厨房清洁', itemStyle: { color: '#B9FBC0' } },
-        { name: '洗衣机操作与晾晒', itemStyle: { color: '#B9FBC0' } },
-        { name: '折叠衣物与分类收纳', itemStyle: { color: '#B9FBC0' } },
-        { name: '打扫全屋地面与卫生间', itemStyle: { color: '#B9FBC0' } },
-        { name: '玩具与杂物整理', itemStyle: { color: '#B9FBC0' } },
-        { name: '网购下单与退换货', itemStyle: { color: '#B9FBC0' } },
-        { name: '管理账单与缴费', itemStyle: { color: '#B9FBC0' } },
-        { name: '预约医院体检和打疫苗', itemStyle: { color: '#B9FBC0' } },
-        { name: '家庭日历与所有人的日程', itemStyle: { color: '#B9FBC0' } },
-        { name: '规划家庭旅行与出行', itemStyle: { color: '#B9FBC0' } },
+            // ---- 家务：任务 ----
+            { name: '制定每周菜单', itemStyle: { color: '#B9FBC0' } },
+            { name: '买菜采购', itemStyle: { color: '#B9FBC0' } },
+            { name: '准备早餐', itemStyle: { color: '#B9FBC0' } },
+            { name: '准备午餐', itemStyle: { color: '#B9FBC0' } },
+            { name: '准备晚餐', itemStyle: { color: '#B9FBC0' } },
+            { name: '切菜备菜', itemStyle: { color: '#B9FBC0' } },
+            { name: '洗碗', itemStyle: { color: '#B9FBC0' } },
+            { name: '擦灶台', itemStyle: { color: '#B9FBC0' } },
+            { name: '清理冰箱', itemStyle: { color: '#B9FBC0' } },
+            { name: '扫地', itemStyle: { color: '#B9FBC0' } },
+            { name: '拖地', itemStyle: { color: '#B9FBC0' } },
+            { name: '清洁卫生间', itemStyle: { color: '#B9FBC0' } },
+            { name: '清洁台面和桌子', itemStyle: { color: '#B9FBC0' } },
+            { name: '洗衣服', itemStyle: { color: '#B9FBC0' } },
+            { name: '晾衣服', itemStyle: { color: '#B9FBC0' } },
+            { name: '折叠衣服', itemStyle: { color: '#B9FBC0' } },
+            { name: '收纳衣物', itemStyle: { color: '#B9FBC0' } },
+            { name: '整理玩具', itemStyle: { color: '#B9FBC0' } },
+            { name: '整理杂物', itemStyle: { color: '#B9FBC0' } },
+            { name: '处理快递包裹', itemStyle: { color: '#B9FBC0' } },
+            { name: '网上下单日用品', itemStyle: { color: '#B9FBC0' } },
+            { name: '记账与查账', itemStyle: { color: '#B9FBC0' } },
+            { name: '缴纳水电燃气费', itemStyle: { color: '#B9FBC0' } },
+            { name: '安排维修家电', itemStyle: { color: '#B9FBC0' } },
 
-        // ---- 具体任务：公婆与家族 ----
-        { name: '节日问候与礼物准备', itemStyle: { color: '#F8BBD0' } },
-        { name: '组织家庭聚会与团圆饭', itemStyle: { color: '#F8BBD0' } },
-        { name: '与公婆日常电话沟通', itemStyle: { color: '#F8BBD0' } },
-        { name: '公婆来家中的接待与家务', itemStyle: { color: '#F8BBD0' } },
-        { name: '陪同公婆就医与排队', itemStyle: { color: '#F8BBD0' } },
-        { name: '协助公婆办理各类手续', itemStyle: { color: '#F8BBD0' } },
+            // ---- 心智负担：任务 ----
+            { name: '记住全家日程', itemStyle: { color: '#B9FBC0' } },
+            { name: '规划孩子发展阶段', itemStyle: { color: '#B9FBC0' } },
+            { name: '规划教育路线', itemStyle: { color: '#B9FBC0' } },
+            { name: '查询育儿知识', itemStyle: { color: '#B9FBC0' } },
+            { name: '查询学校信息', itemStyle: { color: '#B9FBC0' } },
+            { name: '安排体检和疫苗', itemStyle: { color: '#B9FBC0' } },
+            { name: '规划家庭旅行', itemStyle: { color: '#B9FBC0' } },
+            { name: '预判食材库存', itemStyle: { color: '#B9FBC0' } },
+            { name: '预判家庭风险', itemStyle: { color: '#B9FBC0' } },
 
-        // ---- 具体任务：长期牺牲 ----
-        { name: '暂停或离开原有工作', itemStyle: { color: '#FFCDD2' } },
-        { name: '放弃职业晋升机会', itemStyle: { color: '#FFCDD2' } },
-        { name: '压缩睡眠与休息时间', itemStyle: { color: '#FFCDD2' } },
-        { name: '放弃个人兴趣与社交', itemStyle: { color: '#FFCDD2' } },
-        { name: '长期身心疲惫与健康透支', itemStyle: { color: '#FFCDD2' } },
-        { name: '围绕丈夫工作调整自己人生', itemStyle: { color: '#FFCDD2' } },
+            // ---- 丈夫相关：任务 ----
+            { name: '为丈夫准备三餐', itemStyle: { color: '#F8BBD0' } },
+            { name: '为丈夫洗衣叠衣', itemStyle: { color: '#F8BBD0' } },
+            { name: '整理丈夫物品', itemStyle: { color: '#F8BBD0' } },
+            { name: '帮丈夫处理生活琐事', itemStyle: { color: '#F8BBD0' } },
+            { name: '倾听丈夫工作吐槽', itemStyle: { color: '#F8BBD0' } },
+            { name: '安抚丈夫工作压力', itemStyle: { color: '#F8BBD0' } },
+            { name: '在丈夫加班时接管家庭', itemStyle: { color: '#F8BBD0' } },
 
-        // ---- 中间层：系统节点 ----
-        { name: '【系统】儿童生存照护', itemStyle: { color: '#7209B7' } },
-        { name: '【系统】儿童行为与发展', itemStyle: { color: '#7209B7' } },
-        { name: '【系统】儿童情绪稳定', itemStyle: { color: '#7209B7' } },
-        { name: '【系统】家务与家庭运营', itemStyle: { color: '#3F37C9' } },
-        { name: '【系统】丈夫生活稳定', itemStyle: { color: '#F72585' } },
-        { name: '【系统】丈夫情绪稳定', itemStyle: { color: '#F72585' } },
-        { name: '【系统】丈夫职业支持', itemStyle: { color: '#F72585' } },
-        { name: '【系统】公婆关系维护', itemStyle: { color: '#B5179E' } },
-        { name: '【系统】公婆生活与照护', itemStyle: { color: '#B5179E' } },
-        { name: '【系统】家族义务与仪式', itemStyle: { color: '#B5179E' } },
+            // ---- 公婆与家族：任务 ----
+            { name: '节日问候公婆', itemStyle: { color: '#F8BBD0' } },
+            { name: '准备节日礼物', itemStyle: { color: '#F8BBD0' } },
+            { name: '安排家庭聚会', itemStyle: { color: '#F8BBD0' } },
+            { name: '接待公婆来家居住', itemStyle: { color: '#F8BBD0' } },
+            { name: '为公婆做家务', itemStyle: { color: '#F8BBD0' } },
+            { name: '陪同公婆看病排队', itemStyle: { color: '#F8BBD0' } },
+            { name: '帮公婆办理手续', itemStyle: { color: '#F8BBD0' } },
+            { name: '处理婆媳矛盾', itemStyle: { color: '#FFE082' } },
+            { name: '维护大家庭关系', itemStyle: { color: '#FFE082' } },
 
-        // ---- 最终受益节点 ----
-        { name: '家庭运转', itemStyle: { color: '#4361EE' } },
-        { name: '孩子稳定', itemStyle: { color: '#4895EF' } },
-        { name: '关系维持', itemStyle: { color: '#3A0CA3' } },
-        { name: '丈夫的价值定义系统（Value OS）', itemStyle: { color: '#F72585' } },
-        { name: '家族系统稳定', itemStyle: { color: '#560BAD' } }
-      ],
+            // ---- 长期牺牲：任务 ----
+            { name: '暂停或离开工作', itemStyle: { color: '#FFCDD2' } },
+            { name: '放弃升职机会', itemStyle: { color: '#FFCDD2' } },
+            { name: '减少个人休息', itemStyle: { color: '#FFCDD2' } },
+            { name: '放弃兴趣爱好', itemStyle: { color: '#FFCDD2' } },
+            { name: '减少社交活动', itemStyle: { color: '#FFCDD2' } },
+            { name: '长期睡眠不足', itemStyle: { color: '#FFCDD2' } },
+            { name: '忍受身体不适', itemStyle: { color: '#FFCDD2' } },
+            { name: '围绕丈夫工作安排人生', itemStyle: { color: '#FFCDD2' } },
 
-      // ======================
-      // 2. 链路：母亲输入 → 具体任务
-      //    具体任务 → 系统节点
-      //    系统节点 → 最终受益
-      // ======================
-      links: [
-        // ---- 时间 → 具体任务（主要是体力与时长）----
-        { source: '你的时间（Time）', target: '冲奶粉与调温', value: 4 },
-        { source: '你的时间（Time）', target: '喂奶与拍嗝', value: 8 },
-        { source: '你的时间（Time）', target: '夜醒抱起与安抚', value: 8 },
-        { source: '你的时间（Time）', target: '换尿布与擦洗臀部', value: 5 },
-        { source: '你的时间（Time）', target: '婴儿洗澡与护肤', value: 4 },
-        { source: '你的时间（Time）', target: '辅食制作与喂食', value: 6 },
-        { source: '你的时间（Time）', target: '陪玩与地板游戏', value: 6 },
-        { source: '你的时间（Time）', target: '户外遛娃与安全看护', value: 6 },
-        { source: '你的时间（Time）', target: '洗澡刷牙和穿脱衣物', value: 4 },
-        { source: '你的时间（Time）', target: '准备书包与第二天用品', value: 3 },
-        { source: '你的时间（Time）', target: '接送幼儿园和学校', value: 7 },
-        { source: '你的时间（Time）', target: '兴趣班接送与等待', value: 5 },
-        { source: '你的时间（Time）', target: '作业监督与订正', value: 6 },
-        { source: '你的时间（Time）', target: '预习复习与额外练习', value: 4 },
+            // ---- 系统节点 ----
+            { name: '儿童生存照护', itemStyle: { color: '#7209B7' } },
+            { name: '儿童行为与发展', itemStyle: { color: '#7209B7' } },
+            { name: '儿童情绪稳定', itemStyle: { color: '#7209B7' } },
+            { name: '家务与家庭运营', itemStyle: { color: '#3F37C9' } },
+            { name: '丈夫生活稳定', itemStyle: { color: '#F72585' } },
+            { name: '丈夫情绪稳定', itemStyle: { color: '#F72585' } },
+            { name: '丈夫职业支持', itemStyle: { color: '#F72585' } },
+            { name: '公婆关系维护', itemStyle: { color: '#B5179E' } },
+            { name: '公婆生活与照护', itemStyle: { color: '#B5179E' } },
+            { name: '家族义务与仪式', itemStyle: { color: '#B5179E' } },
 
-        // ---- 情绪照料 → 具体任务 ----
-        { source: '你的情绪照料（Emotion）', target: '黑白卡与感官刺激', value: 3 },
-        { source: '你的情绪照料（Emotion）', target: '抚触按摩与亲子互动', value: 4 },
-        { source: '你的情绪照料（Emotion）', target: '处理孩子tantrum爆发', value: 6 },
-        { source: '你的情绪照料（Emotion）', target: '语言发展与讲绘本', value: 5 },
-        { source: '你的情绪照料（Emotion）', target: '安抚孩子哭闹与情绪', value: 8 },
-        { source: '你的情绪照料（Emotion）', target: '睡前聊天与情绪整理', value: 5 },
-        { source: '你的情绪照料（Emotion）', target: '营造家庭仪式感与氛围', value: 4 },
-        { source: '你的情绪照料（Emotion）', target: '倾听丈夫吐槽与抱怨', value: 5 },
-        { source: '你的情绪照料（Emotion）', target: '安抚丈夫的工作压力', value: 5 },
-        { source: '你的情绪照料（Emotion）', target: '调节婆媳矛盾情绪', value: 4 },
-        { source: '你的情绪照料（Emotion）', target: '维护大家庭关系气氛', value: 4 },
-        { source: '你的情绪照料（Emotion）', target: '支持孩子考试焦虑', value: 4 },
+            // ---- 最终受益节点 ----
+            { name: '家庭运转', itemStyle: { color: '#4361EE' } },
+            { name: '孩子稳定', itemStyle: { color: '#4895EF' } },
+            { name: '家庭关系维持', itemStyle: { color: '#3A0CA3' } },
+            { name: '丈夫的价值定义系统', itemStyle: { color: '#F72585' } },
+            { name: '家族系统稳定', itemStyle: { color: '#560BAD' } }
+          ],
 
-        // ---- 家庭管理 → 具体任务 ----
-        { source: '你的家庭管理（Management）', target: '制定菜单与买菜计划', value: 4 },
-        { source: '你的家庭管理（Management）', target: '准备三餐与辅食', value: 8 },
-        { source: '你的家庭管理（Management）', target: '洗碗与厨房清洁', value: 5 },
-        { source: '你的家庭管理（Management）', target: '洗衣机操作与晾晒', value: 4 },
-        { source: '你的家庭管理（Management）', target: '折叠衣物与分类收纳', value: 4 },
-        { source: '你的家庭管理（Management）', target: '打扫全屋地面与卫生间', value: 5 },
-        { source: '你的家庭管理（Management）', target: '玩具与杂物整理', value: 4 },
-        { source: '你的家庭管理（Management）', target: '网购下单与退换货', value: 3 },
-        { source: '你的家庭管理（Management）', target: '管理账单与缴费', value: 3 },
-        { source: '你的家庭管理（Management）', target: '预约医院体检和打疫苗', value: 3 },
-        { source: '你的家庭管理（Management）', target: '家庭日历与所有人的日程', value: 4 },
-        { source: '你的家庭管理（Management）', target: '规划家庭旅行与出行', value: 3 },
-        { source: '你的家庭管理（Management）', target: '家长群信息跟踪', value: 3 },
-        { source: '你的家庭管理（Management）', target: '与老师沟通表现与需求', value: 3 },
-        { source: '你的家庭管理（Management）', target: '报兴趣班与课表排布', value: 4 },
+          // ======================
+          // 2. links：流向
+          // ======================
+          links: [
+            // ---- 你的时间 → 体力与时间任务 ----
+            { source: '你的时间', target: '冲奶粉', value: 4 },
+            { source: '你的时间', target: '调奶温度', value: 3 },
+            { source: '你的时间', target: '喂奶', value: 8 },
+            { source: '你的时间', target: '拍嗝', value: 4 },
+            { source: '你的时间', target: '夜醒抱起', value: 8 },
+            { source: '你的时间', target: '夜醒安抚', value: 8 },
+            { source: '你的时间', target: '换尿布', value: 6 },
+            { source: '你的时间', target: '擦洗臀部', value: 4 },
+            { source: '你的时间', target: '婴儿洗澡', value: 4 },
+            { source: '你的时间', target: '婴儿护肤', value: 3 },
+            { source: '你的时间', target: '制作辅食', value: 6 },
+            { source: '你的时间', target: '喂饭', value: 6 },
+            { source: '你的时间', target: '地板爬行游戏', value: 4 },
+            { source: '你的时间', target: '搭积木', value: 3 },
+            { source: '你的时间', target: '户外遛娃', value: 6 },
+            { source: '你的时间', target: '刷牙训练', value: 3 },
+            { source: '你的时间', target: '穿脱衣物训练', value: 3 },
+            { source: '你的时间', target: '准备书包', value: 3 },
+            { source: '你的时间', target: '准备第二天衣物', value: 3 },
+            { source: '你的时间', target: '接送幼儿园', value: 6 },
+            { source: '你的时间', target: '接送小学', value: 6 },
+            { source: '你的时间', target: '监督写作业', value: 6 },
+            { source: '你的时间', target: '检查改错', value: 4 },
+            { source: '你的时间', target: '安排预习复习', value: 3 },
+            { source: '你的时间', target: '接送兴趣班', value: 5 },
+            { source: '你的时间', target: '等待上课下课', value: 4 },
 
-        { source: '你的家庭管理（Management）', target: '节日问候与礼物准备', value: 3 },
-        { source: '你的家庭管理（Management）', target: '组织家庭聚会与团圆饭', value: 3 },
-        { source: '你的家庭管理（Management）', target: '与公婆日常电话沟通', value: 2 },
-        { source: '你的家庭管理（Management）', target: '公婆来家中的接待与家务', value: 3 },
-        { source: '你的家庭管理（Management）', target: '陪同公婆就医与排队', value: 3 },
-        { source: '你的家庭管理（Management）', target: '协助公婆办理各类手续', value: 3 },
+            // ---- 你的情绪照料 → 情绪与关系任务 ----
+            { source: '你的情绪照料', target: '黑白卡刺激', value: 3 },
+            { source: '你的情绪照料', target: '抚触按摩', value: 4 },
+            { source: '你的情绪照料', target: '跟宝宝说话', value: 5 },
+            { source: '你的情绪照料', target: '处理情绪爆发', value: 6 },
+            { source: '你的情绪照料', target: '安抚无理由哭闹', value: 6 },
+            { source: '你的情绪照料', target: '分离焦虑安抚', value: 5 },
+            { source: '你的情绪照料', target: '讲绘本故事', value: 5 },
+            { source: '你的情绪照料', target: '教简单规则', value: 4 },
+            { source: '你的情绪照料', target: '处理同学矛盾', value: 4 },
+            { source: '你的情绪照料', target: '安抚考试焦虑', value: 4 },
+            { source: '你的情绪照料', target: '亲子聊天', value: 5 },
+            { source: '你的情绪照料', target: '观察情绪变化', value: 4 },
+            { source: '你的情绪照料', target: '亲子冲突降温', value: 4 },
+            { source: '你的情绪照料', target: '设置边界与规则', value: 3 },
+            { source: '你的情绪照料', target: '了解同学关系', value: 3 },
+            { source: '你的情绪照料', target: '处理早恋问题', value: 3 },
+            { source: '你的情绪照料', target: '倾听丈夫工作吐槽', value: 5 },
+            { source: '你的情绪照料', target: '安抚丈夫工作压力', value: 5 },
+            { source: '你的情绪照料', target: '处理婆媳矛盾', value: 4 },
+            { source: '你的情绪照料', target: '维护大家庭关系', value: 4 },
 
-        // ---- 长期牺牲 → 具体任务 ----
-        { source: '你的长期牺牲（Sacrifice）', target: '暂停或离开原有工作', value: 8 },
-        { source: '你的长期牺牲（Sacrifice）', target: '放弃职业晋升机会', value: 7 },
-        { source: '你的长期牺牲（Sacrifice）', target: '压缩睡眠与休息时间', value: 6 },
-        { source: '你的长期牺牲（Sacrifice）', target: '放弃个人兴趣与社交', value: 5 },
-        { source: '你的长期牺牲（Sacrifice）', target: '长期身心疲惫与健康透支', value: 6 },
-        { source: '你的长期牺牲（Sacrifice）', target: '围绕丈夫工作调整自己人生', value: 7 },
+            // ---- 你的家庭管理 → 家务和心智任务 ----
+            { source: '你的家庭管理', target: '制定每周菜单', value: 4 },
+            { source: '你的家庭管理', target: '买菜采购', value: 4 },
+            { source: '你的家庭管理', target: '准备早餐', value: 3 },
+            { source: '你的家庭管理', target: '准备午餐', value: 3 },
+            { source: '你的家庭管理', target: '准备晚餐', value: 3 },
+            { source: '你的家庭管理', target: '切菜备菜', value: 3 },
+            { source: '你的家庭管理', target: '洗碗', value: 4 },
+            { source: '你的家庭管理', target: '擦灶台', value: 3 },
+            { source: '你的家庭管理', target: '清理冰箱', value: 2 },
+            { source: '你的家庭管理', target: '扫地', value: 3 },
+            { source: '你的家庭管理', target: '拖地', value: 3 },
+            { source: '你的家庭管理', target: '清洁卫生间', value: 3 },
+            { source: '你的家庭管理', target: '清洁台面和桌子', value: 2 },
+            { source: '你的家庭管理', target: '洗衣服', value: 3 },
+            { source: '你的家庭管理', target: '晾衣服', value: 3 },
+            { source: '你的家庭管理', target: '折叠衣服', value: 3 },
+            { source: '你的家庭管理', target: '收纳衣物', value: 3 },
+            { source: '你的家庭管理', target: '整理玩具', value: 3 },
+            { source: '你的家庭管理', target: '整理杂物', value: 3 },
+            { source: '你的家庭管理', target: '处理快递包裹', value: 2 },
+            { source: '你的家庭管理', target: '网上下单日用品', value: 2 },
+            { source: '你的家庭管理', target: '记账与查账', value: 2 },
+            { source: '你的家庭管理', target: '缴纳水电燃气费', value: 2 },
+            { source: '你的家庭管理', target: '安排维修家电', value: 2 },
+            { source: '你的家庭管理', target: '记住全家日程', value: 4 },
+            { source: '你的家庭管理', target: '规划孩子发展阶段', value: 3 },
+            { source: '你的家庭管理', target: '规划教育路线', value: 3 },
+            { source: '你的家庭管理', target: '查询育儿知识', value: 2 },
+            { source: '你的家庭管理', target: '查询学校信息', value: 2 },
+            { source: '你的家庭管理', target: '安排体检和疫苗', value: 2 },
+            { source: '你的家庭管理', target: '规划家庭旅行', value: 2 },
+            { source: '你的家庭管理', target: '预判食材库存', value: 2 },
+            { source: '你的家庭管理', target: '预判家庭风险', value: 2 },
+            { source: '你的家庭管理', target: '为丈夫准备三餐', value: 3 },
+            { source: '你的家庭管理', target: '为丈夫洗衣叠衣', value: 2 },
+            { source: '你的家庭管理', target: '整理丈夫物品', value: 2 },
+            { source: '你的家庭管理', target: '帮丈夫处理生活琐事', value: 2 },
+            { source: '你的家庭管理', target: '在丈夫加班时接管家庭', value: 3 },
+            { source: '你的家庭管理', target: '节日问候公婆', value: 2 },
+            { source: '你的家庭管理', target: '准备节日礼物', value: 2 },
+            { source: '你的家庭管理', target: '安排家庭聚会', value: 2 },
+            { source: '你的家庭管理', target: '接待公婆来家居住', value: 2 },
+            { source: '你的家庭管理', target: '为公婆做家务', value: 2 },
+            { source: '你的家庭管理', target: '陪同公婆看病排队', value: 2 },
+            { source: '你的家庭管理', target: '帮公婆办理手续', value: 2 },
 
-        // ---- 具体任务 → 系统节点 ----
-        // 儿童生存照护
-        { source: '冲奶粉与调温', target: '【系统】儿童生存照护', value: 4 },
-        { source: '喂奶与拍嗝', target: '【系统】儿童生存照护', value: 8 },
-        { source: '夜醒抱起与安抚', target: '【系统】儿童生存照护', value: 6 },
-        { source: '换尿布与擦洗臀部', target: '【系统】儿童生存照护', value: 5 },
-        { source: '婴儿洗澡与护肤', target: '【系统】儿童生存照护', value: 4 },
-        { source: '观察体温与排泄', target: '【系统】儿童生存照护', value: 3 },
-        { source: '辅食制作与喂食', target: '【系统】儿童生存照护', value: 6 },
+            // ---- 你的长期牺牲 → 牺牲任务 ----
+            { source: '你的长期牺牲', target: '暂停或离开工作', value: 8 },
+            { source: '你的长期牺牲', target: '放弃升职机会', value: 7 },
+            { source: '你的长期牺牲', target: '减少个人休息', value: 6 },
+            { source: '你的长期牺牲', target: '放弃兴趣爱好', value: 5 },
+            { source: '你的长期牺牲', target: '减少社交活动', value: 5 },
+            { source: '你的长期牺牲', target: '长期睡眠不足', value: 6 },
+            { source: '你的长期牺牲', target: '忍受身体不适', value: 5 },
+            { source: '你的长期牺牲', target: '围绕丈夫工作安排人生', value: 7 },
 
-        // 儿童行为与发展
-        { source: '黑白卡与感官刺激', target: '【系统】儿童行为与发展', value: 3 },
-        { source: '抚触按摩与亲子互动', target: '【系统】儿童行为与发展', value: 4 },
-        { source: '陪玩与地板游戏', target: '【系统】儿童行为与发展', value: 6 },
-        { source: '语言发展与讲绘本', target: '【系统】儿童行为与发展', value: 5 },
-        { source: '准备书包与第二天用品', target: '【系统】儿童行为与发展', value: 3 },
-        { source: '接送幼儿园和学校', target: '【系统】儿童行为与发展', value: 7 },
-        { source: '作业监督与订正', target: '【系统】儿童行为与发展', value: 6 },
-        { source: '预习复习与额外练习', target: '【系统】儿童行为与发展', value: 4 },
-        { source: '报兴趣班与课表排布', target: '【系统】儿童行为与发展', value: 4 },
-        { source: '兴趣班接送与等待', target: '【系统】儿童行为与发展', value: 5 },
-        { source: '处理同学冲突与友谊问题', target: '【系统】儿童行为与发展', value: 4 },
+            // ---- 具体任务 → 系统节点 ----
+            // 儿童生存照护
+            { source: '冲奶粉', target: '儿童生存照护', value: 4 },
+            { source: '调奶温度', target: '儿童生存照护', value: 3 },
+            { source: '喂奶', target: '儿童生存照护', value: 8 },
+            { source: '拍嗝', target: '儿童生存照护', value: 4 },
+            { source: '夜醒抱起', target: '儿童生存照护', value: 6 },
+            { source: '夜醒安抚', target: '儿童生存照护', value: 6 },
+            { source: '换尿布', target: '儿童生存照护', value: 6 },
+            { source: '擦洗臀部', target: '儿童生存照护', value: 4 },
+            { source: '婴儿洗澡', target: '儿童生存照护', value: 4 },
+            { source: '婴儿护肤', target: '儿童生存照护', value: 3 },
+            { source: '量体温', target: '儿童生存照护', value: 3 },
+            { source: '观察大便小便', target: '儿童生存照护', value: 3 },
+            { source: '制作辅食', target: '儿童生存照护', value: 6 },
+            { source: '喂饭', target: '儿童生存照护', value: 6 },
 
-        // 儿童情绪稳定
-        { source: '安抚孩子哭闹与情绪', target: '【系统】儿童情绪稳定', value: 8 },
-        { source: '睡前聊天与情绪整理', target: '【系统】儿童情绪稳定', value: 5 },
-        { source: '处理孩子tantrum爆发', target: '【系统】儿童情绪稳定', value: 6 },
-        { source: '支持孩子考试焦虑', target: '【系统】儿童情绪稳定', value: 4 },
-        { source: '户外遛娃与安全看护', target: '【系统】儿童情绪稳定', value: 4 },
-        { source: '洗澡刷牙和穿脱衣物', target: '【系统】儿童情绪稳定', value: 3 },
+            // 儿童行为与发展
+            { source: '黑白卡刺激', target: '儿童行为与发展', value: 3 },
+            { source: '抚触按摩', target: '儿童行为与发展', value: 4 },
+            { source: '跟宝宝说话', target: '儿童行为与发展', value: 5 },
+            { source: '地板爬行游戏', target: '儿童行为与发展', value: 4 },
+            { source: '搭积木', target: '儿童行为与发展', value: 3 },
+            { source: '户外遛娃', target: '儿童行为与发展', value: 4 },
+            { source: '刷牙训练', target: '儿童行为与发展', value: 3 },
+            { source: '穿脱衣物训练', target: '儿童行为与发展', value: 3 },
+            { source: '讲绘本故事', target: '儿童行为与发展', value: 5 },
+            { source: '教简单规则', target: '儿童行为与发展', value: 4 },
+            { source: '准备书包', target: '儿童行为与发展', value: 3 },
+            { source: '准备第二天衣物', target: '儿童行为与发展', value: 3 },
+            { source: '接送幼儿园', target: '儿童行为与发展', value: 6 },
+            { source: '接送小学', target: '儿童行为与发展', value: 6 },
+            { source: '监督写作业', target: '儿童行为与发展', value: 6 },
+            { source: '检查改错', target: '儿童行为与发展', value: 4 },
+            { source: '安排预习复习', target: '儿童行为与发展', value: 3 },
+            { source: '报兴趣班', target: '儿童行为与发展', value: 4 },
+            { source: '接送兴趣班', target: '儿童行为与发展', value: 5 },
+            { source: '等待上课下课', target: '儿童行为与发展', value: 4 },
 
-        // 家务与家庭运营
-        { source: '制定菜单与买菜计划', target: '【系统】家务与家庭运营', value: 4 },
-        { source: '准备三餐与辅食', target: '【系统】家务与家庭运营', value: 8 },
-        { source: '洗碗与厨房清洁', target: '【系统】家务与家庭运营', value: 5 },
-        { source: '洗衣机操作与晾晒', target: '【系统】家务与家庭运营', value: 4 },
-        { source: '折叠衣物与分类收纳', target: '【系统】家务与家庭运营', value: 4 },
-        { source: '打扫全屋地面与卫生间', target: '【系统】家务与家庭运营', value: 5 },
-        { source: '玩具与杂物整理', target: '【系统】家务与家庭运营', value: 4 },
-        { source: '网购下单与退换货', target: '【系统】家务与家庭运营', value: 3 },
-        { source: '管理账单与缴费', target: '【系统】家务与家庭运营', value: 3 },
-        { source: '预约医院体检和打疫苗', target: '【系统】家务与家庭运营', value: 3 },
-        { source: '家庭日历与所有人的日程', target: '【系统】家务与家庭运营', value: 4 },
-        { source: '规划家庭旅行与出行', target: '【系统】家务与家庭运营', value: 3 },
+            // 儿童情绪稳定
+            { source: '处理情绪爆发', target: '儿童情绪稳定', value: 6 },
+            { source: '安抚无理由哭闹', target: '儿童情绪稳定', value: 6 },
+            { source: '分离焦虑安抚', target: '儿童情绪稳定', value: 5 },
+            { source: '亲子聊天', target: '儿童情绪稳定', value: 5 },
+            { source: '安抚考试焦虑', target: '儿童情绪稳定', value: 4 },
+            { source: '观察情绪变化', target: '儿童情绪稳定', value: 4 },
+            { source: '亲子冲突降温', target: '儿童情绪稳定', value: 4 },
+            { source: '设置边界与规则', target: '儿童情绪稳定', value: 3 },
 
-        // 丈夫生活稳定
-        { source: '准备三餐与辅食', target: '【系统】丈夫生活稳定', value: 4 },
-        { source: '洗衣机操作与晾晒', target: '【系统】丈夫生活稳定', value: 2 },
-        { source: '折叠衣物与分类收纳', target: '【系统】丈夫生活稳定', value: 2 },
-        { source: '打扫全屋地面与卫生间', target: '【系统】丈夫生活稳定', value: 2 },
+            // 家务与家庭运营
+            { source: '制定每周菜单', target: '家务与家庭运营', value: 4 },
+            { source: '买菜采购', target: '家务与家庭运营', value: 4 },
+            { source: '准备早餐', target: '家务与家庭运营', value: 3 },
+            { source: '准备午餐', target: '家务与家庭运营', value: 3 },
+            { source: '准备晚餐', target: '家务与家庭运营', value: 3 },
+            { source: '切菜备菜', target: '家务与家庭运营', value: 3 },
+            { source: '洗碗', target: '家务与家庭运营', value: 4 },
+            { source: '擦灶台', target: '家务与家庭运营', value: 3 },
+            { source: '清理冰箱', target: '家务与家庭运营', value: 2 },
+            { source: '扫地', target: '家务与家庭运营', value: 3 },
+            { source: '拖地', target: '家务与家庭运营', value: 3 },
+            { source: '清洁卫生间', target: '家务与家庭运营', value: 3 },
+            { source: '清洁台面和桌子', target: '家务与家庭运营', value: 2 },
+            { source: '洗衣服', target: '家务与家庭运营', value: 3 },
+            { source: '晾衣服', target: '家务与家庭运营', value: 3 },
+            { source: '折叠衣服', target: '家务与家庭运营', value: 3 },
+            { source: '收纳衣物', target: '家务与家庭运营', value: 3 },
+            { source: '整理玩具', target: '家务与家庭运营', value: 3 },
+            { source: '整理杂物', target: '家务与家庭运营', value: 3 },
+            { source: '处理快递包裹', target: '家务与家庭运营', value: 2 },
+            { source: '网上下单日用品', target: '家务与家庭运营', value: 2 },
+            { source: '记账与查账', target: '家务与家庭运营', value: 2 },
+            { source: '缴纳水电燃气费', target: '家务与家庭运营', value: 2 },
+            { source: '安排维修家电', target: '家务与家庭运营', value: 2 },
 
-        // 丈夫情绪稳定
-        { source: '倾听丈夫吐槽与抱怨', target: '【系统】丈夫情绪稳定', value: 5 },
-        { source: '安抚丈夫的工作压力', target: '【系统】丈夫情绪稳定', value: 5 },
-        { source: '营造家庭仪式感与氛围', target: '【系统】丈夫情绪稳定', value: 3 },
+            // 丈夫生活稳定
+            { source: '为丈夫准备三餐', target: '丈夫生活稳定', value: 4 },
+            { source: '为丈夫洗衣叠衣', target: '丈夫生活稳定', value: 3 },
+            { source: '整理丈夫物品', target: '丈夫生活稳定', value: 2 },
+            { source: '帮丈夫处理生活琐事', target: '丈夫生活稳定', value: 3 },
 
-        // 丈夫职业支持
-        { source: '家庭日历与所有人的日程', target: '【系统】丈夫职业支持', value: 4 },
-        { source: '打扫全屋地面与卫生间', target: '【系统】丈夫职业支持', value: 2 },
-        { source: '准备三餐与辅食', target: '【系统】丈夫职业支持', value: 3 },
-        { source: '暂停或离开原有工作', target: '【系统】丈夫职业支持', value: 8 },
-        { source: '放弃职业晋升机会', target: '【系统】丈夫职业支持', value: 7 },
-        { source: '围绕丈夫工作调整自己人生', target: '【系统】丈夫职业支持', value: 7 },
+            // 丈夫情绪稳定
+            { source: '倾听丈夫工作吐槽', target: '丈夫情绪稳定', value: 5 },
+            { source: '安抚丈夫工作压力', target: '丈夫情绪稳定', value: 5 },
 
-        // 公婆关系维护 / 生活照护 / 家族义务
-        { source: '节日问候与礼物准备', target: '【系统】家族义务与仪式', value: 3 },
-        { source: '组织家庭聚会与团圆饭', target: '【系统】家族义务与仪式', value: 3 },
-        { source: '与公婆日常电话沟通', target: '【系统】公婆关系维护', value: 2 },
-        { source: '公婆来家中的接待与家务', target: '【系统】公婆关系维护', value: 3 },
-        { source: '陪同公婆就医与排队', target: '【系统】公婆生活与照护', value: 3 },
-        { source: '协助公婆办理各类手续', target: '【系统】公婆生活与照护', value: 3 },
-        { source: '调节婆媳矛盾情绪', target: '【系统】公婆关系维护', value: 4 },
-        { source: '维护大家庭关系气氛', target: '【系统】公婆关系维护', value: 4 },
+            // 丈夫职业支持
+            { source: '在丈夫加班时接管家庭', target: '丈夫职业支持', value: 6 },
+            { source: '记住全家日程', target: '丈夫职业支持', value: 4 },
+            { source: '规划教育路线', target: '丈夫职业支持', value: 3 },
+            { source: '暂停或离开工作', target: '丈夫职业支持', value: 8 },
+            { source: '放弃升职机会', target: '丈夫职业支持', value: 7 },
+            { source: '围绕丈夫工作安排人生', target: '丈夫职业支持', value: 7 },
 
-        // 长期牺牲对系统的影响
-        { source: '压缩睡眠与休息时间', target: '【系统】儿童生存照护', value: 3 },
-        { source: '压缩睡眠与休息时间', target: '【系统】家务与家庭运营', value: 3 },
-        { source: '放弃个人兴趣与社交', target: '【系统】家务与家庭运营', value: 2 },
-        { source: '长期身心疲惫与健康透支', target: '【系统】儿童情绪稳定', value: 3 },
+            // 公婆系统
+            { source: '节日问候公婆', target: '家族义务与仪式', value: 3 },
+            { source: '准备节日礼物', target: '家族义务与仪式', value: 3 },
+            { source: '安排家庭聚会', target: '家族义务与仪式', value: 3 },
+            { source: '接待公婆来家居住', target: '公婆关系维护', value: 3 },
+            { source: '为公婆做家务', target: '公婆生活与照护', value: 3 },
+            { source: '陪同公婆看病排队', target: '公婆生活与照护', value: 3 },
+            { source: '帮公婆办理手续', target: '公婆生活与照护', value: 3 },
+            { source: '处理婆媳矛盾', target: '公婆关系维护', value: 4 },
+            { source: '维护大家庭关系', target: '公婆关系维护', value: 4 },
 
-        // ---- 系统节点 → 最终受益 ----
-        { source: '【系统】儿童生存照护', target: '孩子稳定', value: 25 },
-        { source: '【系统】儿童行为与发展', target: '孩子稳定', value: 30 },
-        { source: '【系统】儿童情绪稳定', target: '孩子稳定', value: 20 },
+            // 长期牺牲影响到系统
+            { source: '减少个人休息', target: '儿童生存照护', value: 3 },
+            { source: '长期睡眠不足', target: '儿童生存照护', value: 3 },
+            { source: '长期睡眠不足', target: '家务与家庭运营', value: 3 },
+            { source: '放弃兴趣爱好', target: '家务与家庭运营', value: 2 },
+            { source: '减少社交活动', target: '公婆关系维护', value: 2 },
+            { source: '忍受身体不适', target: '儿童情绪稳定', value: 2 },
 
-        { source: '【系统】家务与家庭运营', target: '家庭运转', value: 30 },
-        { source: '【系统】丈夫生活稳定', target: '家庭运转', value: 10 },
+            // ---- 系统节点 → 最终受益 ----
+            { source: '儿童生存照护', target: '孩子稳定', value: 30 },
+            { source: '儿童行为与发展', target: '孩子稳定', value: 35 },
+            { source: '儿童情绪稳定', target: '孩子稳定', value: 25 },
 
-        { source: '【系统】儿童情绪稳定', target: '关系维持', value: 10 },
-        { source: '【系统】丈夫情绪稳定', target: '关系维持', value: 12 },
-        { source: '【系统】公婆关系维护', target: '关系维持', value: 8 },
+            { source: '家务与家庭运营', target: '家庭运转', value: 40 },
+            { source: '丈夫生活稳定', target: '家庭运转', value: 10 },
 
-        { source: '【系统】丈夫职业支持', target: '丈夫的价值定义系统（Value OS）', value: 25 },
+            { source: '儿童情绪稳定', target: '家庭关系维持', value: 15 },
+            { source: '丈夫情绪稳定', target: '家庭关系维持', value: 15 },
+            { source: '公婆关系维护', target: '家庭关系维持', value: 10 },
 
-        { source: '【系统】公婆关系维护', target: '家族系统稳定', value: 10 },
-        { source: '【系统】公婆生活与照护', target: '家族系统稳定', value: 10 },
-        { source: '【系统】家族义务与仪式', target: '家族系统稳定', value: 8 }
-      ],
+            { source: '丈夫职业支持', target: '丈夫的价值定义系统', value: 30 },
+
+            { source: '公婆关系维护', target: '家族系统稳定', value: 15 },
+            { source: '公婆生活与照护', target: '家族系统稳定', value: 15 },
+            { source: '家族义务与仪式', target: '家族系统稳定', value: 15 }
+          ],
+
           lineStyle: {
             color: 'source',
             curveness: 0.5,
@@ -376,7 +467,7 @@ var option = {
           },
           label: {
             color: '#222',
-            fontSize: 12
+            fontSize: 11
           }
         }
       ]
