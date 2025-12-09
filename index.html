@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <title>全职妈妈劳动流向图｜Motherhood Labor Sankey</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      background: #fafafa;
+      color: #333;
+    }
+
+    header {
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 26px;
+      color: #2a2a2a;
+    }
+
+    p.subtitle {
+      margin: 6px 0 0;
+      color: #666;
+      font-size: 15px;
+    }
+
+    #legend {
+      width: 90%;
+      margin: 0 auto 10px auto;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      font-size: 14px;
+      color: #444;
+    }
+
+    .legend-color {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      margin-right: 6px;
+    }
+
+    #main {
+      width: 100%;
+      height: calc(100vh - 180px);
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>全职妈妈劳动流向图（中国家庭结构）</h1>
+    <p class="subtitle">Motherhood Labor Flow • Sankey Diagram • China Family Structure</p>
+  </header>
+
+  <!-- Legend 图例 -->
+  <div id="legend">
+    <div class="legend-item"><div class="legend-color" style="background:#4CC9F0"></div>母亲输入（劳动）</div>
+    <div class="legend-item"><div class="legend-color" style="background:#7209B7"></div>儿童系统</div>
+    <div class="legend-item"><div class="legend-color" style="background:#F72585"></div>丈夫系统</div>
+    <div class="legend-item"><div class="legend-color" style="background:#B5179E"></div>公婆系统</div>
+    <div class="legend-item"><div class="legend-color" style="background:#4361EE"></div>最终输出（受益）</div>
+  </div>
+
+  <div id="main"></div>
+
+  <!-- ECharts CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+
+  <script>
+    var chart = echarts.init(document.getElementById('main'));
+
+    var option = {
+      backgroundColor: '#fff',
+
+      series: [
+        {
+          type: 'sankey',
+          left: '8%',
+          right: '15%',
+          top: 10,
+          bottom: 10,
+          nodeGap: 18,
+          nodeWidth: 20,
+
+          emphasis: { focus: 'adjacency' },
+
+          data: [
+            { name: '你的时间（Time）', itemStyle: { color: '#4CC9F0' } },
+            { name: '你的情绪照料（Emotion）', itemStyle: { color: '#4CC9F0' } },
+            { name: '你的家庭管理（Management）', itemStyle: { color: '#4CC9F0' } },
+            { name: '你的长期牺牲（Sacrifice）', itemStyle: { color: '#4CC9F0' } },
+
+            { name: '儿童生存照护', itemStyle: { color: '#7209B7' } },
+            { name: '儿童行为管理', itemStyle: { color: '#7209B7' } },
+            { name: '儿童教育发展', itemStyle: { color: '#7209B7' } },
+            { name: '儿童情绪稳定', itemStyle: { color: '#7209B7' } },
+
+            { name: '丈夫生活稳定', itemStyle: { color: '#F72585' } },
+            { name: '丈夫情绪稳定', itemStyle: { color: '#F72585' } },
+            { name: '丈夫职业支持', itemStyle: { color: '#F72585' } },
+
+            { name: '公婆关系维护', itemStyle: { color: '#B5179E' } },
+            { name: '公婆生活协助', itemStyle: { color: '#B5179E' } },
+            { name: '家族义务与仪式劳动', itemStyle: { color: '#B5179E' } },
+
+            { name: '家庭运转', itemStyle: { color: '#4361EE' } },
+            { name: '孩子稳定', itemStyle: { color: '#4895EF' } },
+            { name: '关系维持', itemStyle: { color: '#3A0CA3' } },
+            { name: '丈夫的价值定义系统（Value OS）', itemStyle: { color: '#F72585' } },
+            { name: '家族系统稳定', itemStyle: { color: '#560BAD' } }
+          ],
+
+          links: [
+            { source: '你的时间（Time）', target: '儿童生存照护', value: 12 },
+            { source: '你的时间（Time）', target: '儿童行为管理', value: 10 },
+            { source: '你的时间（Time）', target: '儿童教育发展', value: 6 },
+
+            { source: '你的情绪照料（Emotion）', target: '儿童情绪稳定', value: 12 },
+            { source: '你的情绪照料（Emotion）', target: '儿童行为管理', value: 8 },
+
+            { source: '你的家庭管理（Management）', target: '儿童教育发展', value: 10 },
+            { source: '你的家庭管理（Management）', target: '儿童生存照护', value: 5 },
+
+            { source: '你的长期牺牲（Sacrifice）', target: '儿童教育发展', value: 6 },
+            { source: '你的长期牺牲（Sacrifice）', target: '儿童情绪稳定', value: 4 },
+
+            { source: '你的时间（Time）', target: '丈夫生活稳定', value: 6 },
+            { source: '你的情绪照料（Emotion）', target: '丈夫情绪稳定', value: 8 },
+            { source: '你的家庭管理（Management）', target: '丈夫职业支持', value: 10 },
+            { source: '你的长期牺牲（Sacrifice）', target: '丈夫职业支持', value: 6 },
+
+            { source: '你的情绪照料（Emotion）', target: '公婆关系维护', value: 5 },
+            { source: '你的家庭管理（Management）', target: '公婆生活协助', value: 6 },
+            { source: '你的长期牺牲（Sacrifice）', target: '家族义务与仪式劳动', value: 5 },
+
+            { source: '儿童生存照护', target: '孩子稳定', value: 10 },
+            { source: '儿童行为管理', target: '孩子稳定', value: 8 },
+            { source: '儿童教育发展', target: '孩子稳定', value: 10 },
+            { source: '儿童情绪稳定', target: '关系维持', value: 8 },
+
+            { source: '丈夫生活稳定', target: '家庭运转', value: 4 },
+            { source: '丈夫情绪稳定', target: '关系维持', value: 6 },
+            { source: '丈夫职业支持', target: '丈夫的价值定义系统（Value OS）', value: 10 },
+
+            { source: '公婆关系维护', target: '家族系统稳定', value: 6 },
+            { source: '公婆生活协助', target: '家族系统稳定', value: 5 },
+            { source: '家族义务与仪式劳动', target: '家族系统稳定', value: 5 }
+          ],
+
+          lineStyle: {
+            color: 'source',
+            curveness: 0.5,
+            opacity: 0.75
+          },
+          label: {
+            color: '#222',
+            fontSize: 12
+          }
+        }
+      ]
+    };
+
+    chart.setOption(option);
+  </script>
+</body>
+</html>
